@@ -19,7 +19,7 @@ export const VisionSection: React.FC<VisionSectionProps> = ({
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <div className="max-w-2xl mb-10">
           <p className="text-sm font-medium text-[#9A2E57] mb-2">
-            04. Cíle a vize do budoucna
+            05. Cíle a vize do budoucna
           </p>
           <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#2B1820] text-balance">
             Co si přeji, aby se vyplnilo

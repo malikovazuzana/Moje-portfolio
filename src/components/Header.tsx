@@ -44,6 +44,12 @@ export const Header: React.FC<HeaderProps> = ({ name }) => {
             Škola
           </a>
           <a
+            href="#kisk"
+            className="hover:text-[#2B1820] transition-colors py-1 border-b border-transparent hover:border-[#B53363] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B53363] rounded-sm"
+          >
+            KISK
+          </a>
+          <a
             href="#cile"
             className="hover:text-[#2B1820] transition-colors py-1 border-b border-transparent hover:border-[#B53363] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B53363] rounded-sm"
           >
@@ -80,6 +86,15 @@ export const Header: React.FC<HeaderProps> = ({ name }) => {
           className="hover:text-[#2B1820] whitespace-nowrap shrink-0 py-0.5"
         >
           Škola
+        </a>
+        <span aria-hidden="true" className="text-[#D4A7B8]">
+          ·
+        </span>
+        <a
+          href="#kisk"
+          className="hover:text-[#2B1820] whitespace-nowrap shrink-0 py-0.5"
+        >
+          KISK
         </a>
         <span aria-hidden="true" className="text-[#D4A7B8]">
           ·

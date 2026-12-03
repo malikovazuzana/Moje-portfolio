@@ -35,6 +35,22 @@ export interface SchoolStage {
   isCurrent?: boolean;
 }
 
+export interface KiskSubject {
+  id: string;
+  name: string;
+  type: string;
+  note?: string;
+  learningOutcome?: string;
+}
+
+export interface KiskSemester {
+  id: string;
+  number: number;
+  label: string;
+  statusLabel: string;
+  subjects: KiskSubject[];
+}
+
 export interface VisionGoal {
   id: string;
   order: string;
@@ -56,6 +72,9 @@ export interface PortfolioData {
   hobbies: HobbyItem[];
   schoolsIntro: string;
   schools: SchoolStage[];
+  kiskIntro: string;
+  kiskDescription: string;
+  kiskSemesters: KiskSemester[];
   visionIntro: string;
   visionStatement: string;
   visionGoals: VisionGoal[];

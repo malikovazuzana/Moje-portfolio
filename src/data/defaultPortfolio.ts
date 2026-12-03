@@ -143,6 +143,117 @@ export const DEFAULT_PORTFOLIO: PortfolioData = {
       isCurrent: true,
     },
   ],
+  kiskIntro:
+    'Něco málo o mém vysokoškolském oboru Informační studie a knihovnictví na Filozofické fakultě Masarykovy univerzity a v této sekci chci přiblížit i přehled předmětů, ať už povinných či povinně volitelných. KISK jsem si vybrala proto, že se chci vzdělávat v informační vědě a rozvíjet informační gramotnost. Baví mě i knihovnictví, ale spíše v tom širším smyslu práce s informacemi, ale samozřejmě i samotné čtení. Hlavně se ráda učím nové věci i přístupy.',
+  kiskDescription:
+    'KISK je Katedra Informačních studií a knihovnictví na Filozofické fakultě Masarykovy univerzity v Brně. Studium se zaměřuje na moderní technologie a design služeb, ale nechybí ani knihovnictví. Líbí se mi tu příjemné prostředí i praktické úkoly, které pomáhají proniknout do tématu a vytvořit si vlastní pohled na jednotlivé předměty. K tomu patří i pestrý komunitní život a řada formálních i neformálních akcí pro studenty.',
+  kiskSemesters: [
+    {
+      id: 'sem-1',
+      number: 1,
+      label: '1. semestr',
+      statusLabel: 'Aktuální semestr',
+      subjects: [
+        {
+          id: 'sub-1',
+          name: 'Úvod do knihovnictví',
+          type: 'Povinný předmět',
+          note: 'Úvod do problematiky oboru, kde se probírají základní pojmy, knihovní legislativa i fungování knihovnických procesů. Velký důraz je kladen na historický vývoj a proměny knihovnictví od roku 1918 až do současnosti.',
+          learningOutcome: 'Písemný text.',
+        },
+        {
+          id: 'sub-2',
+          name: 'Informační služby a vyhledávání',
+          type: 'Povinný předmět',
+          note: 'Kurz zaměřený na vyhledávání a zpracovávání informací, který propojuje teorii informační vědy s využitím designového myšlení. Součástí je i pohled na megatrendy a kritická reflexe dopadů umělé inteligence.',
+          learningOutcome:
+            'Písemný test a tři úkoly – vlastní portfolio, AI prototyp a prototyp služby.',
+        },
+        {
+          id: 'sub-3',
+          name: 'Psaní odborných textů',
+          type: 'Povinný předmět',
+          note: 'Kurz zaměřený na základní kompetence pro práci s odborným textem a zdroji. Pokrývá celý proces odborné práce: vyhledávání ověřitelných informací, práce s odbornými databázemi, posuzování věrohodnosti a správnosti zdrojů i správné citování a zdrojování. Součástí kurzu je také práce s umělou inteligencí a zásady jejího využívání.',
+          learningOutcome:
+            'Dva úkoly – práce s odborným heslem a Wikipedické heslo.',
+        },
+        {
+          id: 'sub-4',
+          name: 'Literatura v kulturním kontextu',
+          type: 'Povinný předmět',
+          note: 'Kurz propojující dějiny středověké literatury se současným přístupem k informacím. Vedle interpretace kanonických děl se zaměřuje na jejich širší kulturní zasazení a práci s různorodými zdroji – od sekundárních přes podcasty až po filmové adaptace. Kurz také rozvíjí kompetence informačního kurátora i kritické myšlení.',
+          learningOutcome:
+            'Portfolio reflektující 5 probíraných témat ze semestru a následná prezentace na kolokviu.',
+        },
+        {
+          id: 'sub-5',
+          name: 'Blok expertů',
+          type: 'Povinně volitelný předmět',
+          note: 'Online předmět postavený na hostech z praxe, kteří v každé přednášce sdílí vlastní zkušenosti a reálné příklady k probíranému tématu.',
+          learningOutcome:
+            'Průběžné reflexe a krátké pětiotázkové odpovědníky po přednáškách zaměřené na hlavní myšlenky tématu. Při zisku méně než 60% ze všech odpovědníků závěrečná esej.',
+        },
+        {
+          id: 'sub-6',
+          name: 'Filozofie pro posluchače nefilozofických oborů',
+          type: 'Volitelný předmět',
+          note: 'Předmět zaměřen na Platóna, jeho myšlenky a spisy, ale také na představení základních filozofických disciplín a rozdílů mezi antikou a moderní dobou.',
+          learningOutcome: 'Prezenční test skládající se z 20 otázek.',
+        },
+        {
+          id: 'sub-7',
+          name: 'CORE – Rakousko: mýty a realita',
+          type: 'Celouniverzitní základ',
+          note: 'Předmět zaměřený na Rakousko. Dorazili i hosté, kteří nám pověděli o studiu v Rakousku, a řešila se i témata jako hudba, sport, jídlo i kultura.',
+          learningOutcome:
+            'Odpovědník, který nemá charakter vědomostního testu, jde o kritickou reflexi a formulaci vlastních poznatků ke kurzu.',
+        },
+        {
+          id: 'sub-8',
+          name: 'Prolegomena k oboru',
+          type: 'Povinný předmět',
+          note: 'Dvoudenní akce zaměřená na workshopy – například jak na portfolio, prohlídka Experimentální knihovny (Knihovna Na Křižovatce) nebo setkání se staršími spolužáky.',
+          learningOutcome:
+            'Registrace a účast minimálně na třech zvolených workshopech.',
+        },
+      ],
+    },
+    {
+      id: 'sem-2',
+      number: 2,
+      label: '2. semestr',
+      statusLabel: 'Připravuje se',
+      subjects: [],
+    },
+    {
+      id: 'sem-3',
+      number: 3,
+      label: '3. semestr',
+      statusLabel: 'Připravuje se',
+      subjects: [],
+    },
+    {
+      id: 'sem-4',
+      number: 4,
+      label: '4. semestr',
+      statusLabel: 'Připravuje se',
+      subjects: [],
+    },
+    {
+      id: 'sem-5',
+      number: 5,
+      label: '5. semestr',
+      statusLabel: 'Připravuje se',
+      subjects: [],
+    },
+    {
+      id: 'sem-6',
+      number: 6,
+      label: '6. semestr',
+      statusLabel: 'Připravuje se',
+      subjects: [],
+    },
+  ],
   visionIntro:
     'Místo pro moje plány a sny, které bych si v příštích letech přála zažít, dokázat a splnit.',
   visionStatement:

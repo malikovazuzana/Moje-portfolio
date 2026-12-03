@@ -11,6 +11,7 @@ import { Header } from './components/Header';
 import { AboutSection } from './components/AboutSection';
 import { HobbiesSection } from './components/HobbiesSection';
 import { EducationSection } from './components/EducationSection';
+import { KiskSection } from './components/KiskSection';
 import { VisionSection } from './components/VisionSection';
 import { HobbyModal } from './components/HobbyModal';
 import { RibbonBow } from './components/RibbonBow';
@@ -61,6 +62,12 @@ export default function App() {
         <EducationSection
           intro={portfolio.schoolsIntro}
           schools={portfolio.schools}
+        />
+
+        <KiskSection
+          intro={portfolio.kiskIntro}
+          description={portfolio.kiskDescription}
+          semesters={portfolio.kiskSemesters}
         />
 
         <VisionSection
@@ -119,6 +126,12 @@ export default function App() {
               className="hover:text-[#2B1820] transition-colors whitespace-nowrap shrink-0"
             >
               Škola
+            </a>
+            <a
+              href="#kisk"
+              className="hover:text-[#2B1820] transition-colors whitespace-nowrap shrink-0"
+            >
+              KISK
             </a>
             <a
               href="#cile"
