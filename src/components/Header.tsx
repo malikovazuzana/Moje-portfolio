@@ -3,10 +3,9 @@ import { RibbonBow } from './RibbonBow';
 
 interface HeaderProps {
   name: string;
-  onOpenEditor: () => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ name, onOpenEditor }) => {
+export const Header: React.FC<HeaderProps> = ({ name }) => {
   return (
     <header className="sticky top-0 z-30 bg-[#FDF2F6]/92 backdrop-blur-md border-b border-[#EED4DE]">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
@@ -21,7 +20,7 @@ export const Header: React.FC<HeaderProps> = ({ name, onOpenEditor }) => {
           <RibbonBow size="sm" />
         </a>
 
-        {/* Zone 2: Clean single-line text navigation links */}
+        {/* Clean single-line text navigation links */}
         <nav
           aria-label="Hlavní navigace"
           className="hidden md:flex items-center gap-7 text-sm font-medium text-[#6E4B59]"
@@ -51,17 +50,6 @@ export const Header: React.FC<HeaderProps> = ({ name, onOpenEditor }) => {
             Cíle
           </a>
         </nav>
-
-        {/* Zone 3: Single primary action */}
-        <div className="flex items-center shrink-0">
-          <button
-            type="button"
-            onClick={onOpenEditor}
-            className="px-4 py-2 text-xs sm:text-sm font-medium text-white bg-[#B53363] hover:bg-[#96254F] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#B53363]"
-          >
-            Upravit údaje
-          </button>
-        </div>
       </div>
 
       {/* Compact mobile jump links — total sticky bar stays within 15% mobile height */}

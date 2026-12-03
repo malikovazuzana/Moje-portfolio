@@ -1,6 +1,7 @@
 import React from 'react';
 import { GraduationCap } from 'lucide-react';
 import { SchoolStage } from '../types/portfolio';
+import { RibbonBow } from './RibbonBow';
 
 interface EducationSectionProps {
   intro: string;
@@ -20,6 +21,10 @@ export const EducationSection: React.FC<EducationSectionProps> = ({
           </p>
           <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#2B1820] text-balance">
             Od základní školy až po vysokou
+            <RibbonBow
+              size="md"
+              className="ml-3 -translate-y-0.5 align-middle"
+            />
           </h2>
           <p className="mt-3 text-[15px] text-[#6E4B59] leading-relaxed">
             {intro}

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, RotateCcw, Check } from 'lucide-react';
+import { X, RotateCcw, Check, Copy } from 'lucide-react';
 import { PortfolioData } from '../types/portfolio';
 
 interface EditPortfolioDrawerProps {
@@ -19,10 +19,25 @@ export const EditPortfolioDrawer: React.FC<EditPortfolioDrawerProps> = ({
 }) => {
   const [draft, setDraft] = useState<PortfolioData>(data);
   const [activeTab, setActiveTab] = useState<'omne' | 'zaliby' | 'skola' | 'cile'>('omne');
+  const [showExportBox, setShowExportBox] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'manual'>('idle');
 
   useEffect(() => {
     setDraft(data);
+    setShowExportBox(false);
+    setCopyStatus('idle');
   }, [data, isOpen]);
+
+  const handleCopyExport = async () => {
+    const serialized = JSON.stringify(draft, null, 2);
+    setShowExportBox(true);
+    try {
+      await navigator.clipboard.writeText(serialized);
+      setCopyStatus('copied');
+    } catch {
+      setCopyStatus('manual');
+    }
+  };
 
   useEffect(() => {
     if (!isOpen) return;
@@ -121,7 +136,43 @@ export const EditPortfolioDrawer: React.FC<EditPortfolioDrawerProps> = ({
           >
             Cíle
           </button>
+
+          <button
+            type="button"
+            onClick={handleCopyExport}
+            className="ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border border-[#E7C6D4] bg-white text-[#9A2E57] hover:bg-[#FCE8F0] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <Copy className="w-3.5 h-3.5" />
+            <span>{copyStatus === 'copied' ? 'Zkopírováno!' : 'Zkopírovat texty'}</span>
+          </button>
         </div>
+
+        {showExportBox && (
+          <div className="px-6 py-3 bg-[#FDF2F6] border-b border-[#EED4DE] space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-medium text-[#472B36]">
+                {copyStatus === 'copied'
+                  ? 'Všechny tvé texty jsou zkopírované ve schránce — vlož je do chatu (Ctrl+V).'
+                  : 'Označ text níže, zkopíruj ho (Ctrl+C) a pošli do chatu:'}
+              </p>
+              <button
+                type="button"
+                onClick={() => setShowExportBox(false)}
+                className="text-xs text-[#8C5A6D] hover:text-[#2B1820] cursor-pointer"
+              >
+                Skrýt
+              </button>
+            </div>
+            <textarea
+              readOnly
+              rows={4}
+              value={JSON.stringify(draft, null, 2)}
+              onFocus={(e) => e.currentTarget.select()}
+              onClick={(e) => e.currentTarget.select()}
+              className="w-full px-3 py-2 text-[11px] font-mono bg-white border border-[#E7C6D4] rounded-lg text-[#2B1820] focus:outline-none focus:ring-2 focus:ring-[#B53363]"
+            />
+          </div>
+        )}
 
         <form onSubmit={handleSave} className="flex-1 flex flex-col overflow-hidden">
           <div className="flex-1 overflow-y-auto px-6 py-5 space-y-5">

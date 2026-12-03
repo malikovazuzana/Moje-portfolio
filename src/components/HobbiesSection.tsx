@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { HobbyCategory, HobbyItem } from '../types/portfolio';
+import { HobbyItem } from '../types/portfolio';
 import { MiniFlower } from './MiniFlower';
+import { RibbonBow } from './RibbonBow';
 
 interface HobbiesSectionProps {
   intro: string;
@@ -9,11 +10,12 @@ interface HobbiesSectionProps {
   onSelectHobby: (hobby: HobbyItem) => void;
 }
 
-const FILTERS: { id: HobbyCategory; label: string }[] = [
+const FILTERS: { id: string; label: string }[] = [
   { id: 'all', label: 'Vše' },
-  { id: 'odpocinek', label: 'Odpočinek' },
-  { id: 'tvorba', label: 'Tvorba' },
-  { id: 'objevovani', label: 'Objevování' },
+  { id: 'hobby-reading', label: 'Knihy, filmy, podcasty' },
+  { id: 'hobby-drawing', label: 'Vaření a pečení' },
+  { id: 'hobby-photo', label: 'Cestování a příroda' },
+  { id: 'hobby-baking', label: 'Zvědavost a učení novým věcem' },
 ];
 
 export const HobbiesSection: React.FC<HobbiesSectionProps> = ({
@@ -21,12 +23,12 @@ export const HobbiesSection: React.FC<HobbiesSectionProps> = ({
   hobbies,
   onSelectHobby,
 }) => {
-  const [activeFilter, setActiveFilter] = useState<HobbyCategory>('all');
+  const [activeFilter, setActiveFilter] = useState<string>('all');
 
   const filteredHobbies =
     activeFilter === 'all'
       ? hobbies
-      : hobbies.filter((item) => item.category === activeFilter);
+      : hobbies.filter((item) => item.id === activeFilter);
 
   return (
     <section
@@ -34,13 +36,17 @@ export const HobbiesSection: React.FC<HobbiesSectionProps> = ({
       className="py-16 sm:py-20 border-b border-[#EED4DE]"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-          <div className="max-w-xl">
+        <div className="mb-10 space-y-6">
+          <div className="max-w-2xl">
             <p className="text-sm font-medium text-[#9A2E57] mb-2">
               02. Záliby a koníčky
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#2B1820] text-balance">
               Co mě baví ve volném čase
+              <RibbonBow
+                size="md"
+                className="ml-3 -translate-y-0.5 align-middle"
+              />
             </h2>
             <p className="mt-3 text-[15px] text-[#6E4B59] leading-relaxed">
               {intro}
@@ -50,8 +56,8 @@ export const HobbiesSection: React.FC<HobbiesSectionProps> = ({
           {/* Interactive segmented filter bar */}
           <div
             role="group"
-            aria-label="Filtrovat záliby podle zaměření"
-            className="inline-flex items-center gap-1 p-1 bg-[#F7E2EB] rounded-lg border border-[#EED4DE] self-start md:self-auto"
+            aria-label="Filtrovat záliby podle tématu"
+            className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#F7E2EB] rounded-lg border border-[#EED4DE] max-w-full"
           >
             {FILTERS.map((filter) => {
               const isActive = activeFilter === filter.id;

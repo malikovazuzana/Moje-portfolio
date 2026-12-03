@@ -1,43 +1,36 @@
 import React from 'react';
 import { VisionGoal } from '../types/portfolio';
 import { MiniFlower } from './MiniFlower';
+import { RibbonBow } from './RibbonBow';
 
 interface VisionSectionProps {
   intro: string;
   statement: string;
   goals: VisionGoal[];
-  onOpenEditor: () => void;
 }
 
 export const VisionSection: React.FC<VisionSectionProps> = ({
   intro,
   statement,
   goals,
-  onOpenEditor,
 }) => {
   return (
     <section id="cile" className="py-16 sm:py-20 border-t border-[#EED4DE]">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-          <div className="max-w-2xl">
-            <p className="text-sm font-medium text-[#9A2E57] mb-2">
-              04. Cíle a vize do budoucna
-            </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#2B1820] text-balance">
-              Co si přeji, aby se vyplnilo
-            </h2>
-            <p className="mt-3 text-[15px] text-[#6E4B59] leading-relaxed">
-              {intro}
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={onOpenEditor}
-            className="px-4 py-2 text-xs sm:text-sm font-medium text-[#2B1820] bg-[#FFF9FB] hover:bg-[#FCE8F0] border border-[#E7C6D4] rounded-lg transition-colors whitespace-nowrap shrink-0 self-start md:self-auto cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B53363]"
-          >
-            Upravit přání a cíle
-          </button>
+        <div className="max-w-2xl mb-10">
+          <p className="text-sm font-medium text-[#9A2E57] mb-2">
+            04. Cíle a vize do budoucna
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#2B1820] text-balance">
+            Co si přeji, aby se vyplnilo
+            <RibbonBow
+              size="md"
+              className="ml-3 -translate-y-0.5 align-middle"
+            />
+          </h2>
+          <p className="mt-3 text-[15px] text-[#6E4B59] leading-relaxed">
+            {intro}
+          </p>
         </div>
 
         {/* Main personal wish / reflection card */}

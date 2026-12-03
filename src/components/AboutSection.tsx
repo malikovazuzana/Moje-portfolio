@@ -5,10 +5,9 @@ import { RibbonBow } from './RibbonBow';
 
 interface AboutSectionProps {
   data: PortfolioData;
-  onOpenEditor: () => void;
 }
 
-export const AboutSection: React.FC<AboutSectionProps> = ({ data, onOpenEditor }) => {
+export const AboutSection: React.FC<AboutSectionProps> = ({ data }) => {
   return (
     <section
       id="o-mne"
@@ -45,13 +44,6 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ data, onOpenEditor }
               <span>Prohlédnout záliby</span>
               <ArrowDownRight className="w-4 h-4" />
             </a>
-            <button
-              type="button"
-              onClick={onOpenEditor}
-              className="px-5 py-2.5 text-sm font-medium text-[#2B1820] bg-[#FFF9FB] hover:bg-[#FCE8F0] border border-[#E7C6D4] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B53363]"
-            >
-              Doplnit vlastní text
-            </button>
           </div>
         </div>
       </div>

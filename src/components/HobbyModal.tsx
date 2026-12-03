@@ -58,9 +58,11 @@ export const HobbyModal: React.FC<HobbyModalProps> = ({ hobby, onClose }) => {
           <p className="mt-4 text-[15px] text-[#472B36] leading-relaxed">
             {hobby.summary}
           </p>
-          <p className="mt-3 text-[15px] text-[#6E4B59] leading-relaxed">
-            {hobby.story}
-          </p>
+          {hobby.story && (
+            <p className="mt-3 text-[15px] text-[#6E4B59] leading-relaxed">
+              {hobby.story}
+            </p>
+          )}
         </div>
       </div>
     </div>
