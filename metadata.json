@@ -1,0 +1,6 @@
+{
+  "name": "Zuzana Malíková — Osobní portfolio",
+  "description": "Osobní portfolio se sekcemi O mně, Záliby a koníčky a Škola ve světle růžovém stylu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
