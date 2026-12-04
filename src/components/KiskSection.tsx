@@ -10,6 +10,23 @@ interface KiskSectionProps {
   semesters: KiskSemester[];
 }
 
+function getCategoryStyle(type: string): string {
+  const normalized = type.toLowerCase();
+  if (normalized.includes('povinně volitelný')) {
+    return 'text-[#7A496A] decoration-[#DFC1D5]';
+  }
+  if (normalized.includes('povinný')) {
+    return 'text-[#A62D5B] decoration-[#F3B6CD]';
+  }
+  if (normalized.includes('volitelný')) {
+    return 'text-[#4F645B] decoration-[#C5DDD2]';
+  }
+  if (normalized.includes('celouniverzitní')) {
+    return 'text-[#875243] decoration-[#E9C9BF]';
+  }
+  return 'text-[#9A2E57] decoration-[#ECC6D4]';
+}
+
 export const KiskSection: React.FC<KiskSectionProps> = ({
   intro,
   description,
@@ -52,7 +69,7 @@ export const KiskSection: React.FC<KiskSectionProps> = ({
         </div>
 
         {/* Předměty rozdělené na 6 semestrů */}
-        <div className="space-y-6">
+        <div className="pt-8 border-t border-[#F2DCE5] space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <h3 className="font-display text-2xl font-semibold text-[#2B1820]">
               Předměty podle semestrů
@@ -62,31 +79,38 @@ export const KiskSection: React.FC<KiskSectionProps> = ({
             </span>
           </div>
 
-          {/* 6-semester segmented tab bar */}
+          {/* 6-semester segmented tab bar with subtle hairline dividers between semesters */}
           <div
             role="tablist"
             aria-label="Výběr semestru na KISKu"
-            className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#F7E2EB] rounded-lg border border-[#EED4DE] max-w-full"
+            className="inline-flex flex-wrap items-center gap-1 p-1.5 bg-[#F7E2EB] rounded-xl border border-[#EED4DE] max-w-full"
           >
-            {semesters.map((semester) => {
+            {semesters.map((semester, index) => {
               const isSelected = semester.id === currentSemester?.id;
               return (
-                <button
-                  key={semester.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => setActiveSemesterId(semester.id)}
-                  className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B53363] ${
-                    isSelected
-                      ? 'bg-[#FFF9FB] text-[#2B1820] shadow-xs'
-                      : semester.subjects.length > 0
-                        ? 'text-[#472B36] hover:text-[#2B1820]'
-                        : 'text-[#8C5A6D] hover:text-[#2B1820]'
-                  }`}
-                >
-                  {semester.label}
-                </button>
+                <React.Fragment key={semester.id}>
+                  {index > 0 && (
+                    <span
+                      aria-hidden="true"
+                      className="hidden sm:inline-block h-4 w-px bg-[#DFBCCB] mx-0.5 shrink-0"
+                    />
+                  )}
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => setActiveSemesterId(semester.id)}
+                    className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B53363] ${
+                      isSelected
+                        ? 'bg-[#FFF9FB] text-[#2B1820] shadow-xs'
+                        : semester.subjects.length > 0
+                          ? 'text-[#472B36] hover:text-[#2B1820]'
+                          : 'text-[#8C5A6D] hover:text-[#2B1820]'
+                    }`}
+                  >
+                    {semester.label}
+                  </button>
+                </React.Fragment>
               );
             })}
           </div>
@@ -94,7 +118,7 @@ export const KiskSection: React.FC<KiskSectionProps> = ({
           {/* Active semester panel */}
           {currentSemester && (
             <div role="tabpanel" aria-label={currentSemester.label}>
-              <div className="flex items-center justify-between gap-4 mb-4 text-xs text-[#8C5A6D]">
+              <div className="flex items-center justify-between gap-4 pb-4 mb-5 border-b border-[#F2DCE5] text-xs text-[#8C5A6D]">
                 <span className="font-medium text-[#9A2E57]">
                   {currentSemester.label} · {currentSemester.statusLabel}
                 </span>
@@ -126,17 +150,21 @@ export const KiskSection: React.FC<KiskSectionProps> = ({
                           <h4 className="font-display text-lg sm:text-xl font-semibold text-[#2B1820] leading-snug text-balance">
                             {subject.name}
                           </h4>
-                          <p className="mt-1 text-xs font-medium text-[#9A2E57]">
+                          <p
+                            className={`mt-1.5 text-[11px] font-semibold tracking-wide underline decoration-2 underline-offset-4 ${getCategoryStyle(
+                              subject.type
+                            )}`}
+                          >
                             {subject.type}
                           </p>
                           {subject.note && (
-                            <p className="mt-2.5 text-sm text-[#472B36] leading-relaxed">
+                            <p className="mt-3 text-sm text-[#472B36] leading-relaxed">
                               {subject.note}
                             </p>
                           )}
                           <div className="mt-3.5 pt-3 border-t border-[#F4E1E9]">
                             <p className="text-[11px] font-semibold text-[#8C5A6D]">
-                              Výstupy z učení
+                              Výstupy
                             </p>
                             <p className="mt-1 text-xs text-[#6E4B59] leading-relaxed">
                               {subject.learningOutcome || 'Postupně doplňuji…'}
